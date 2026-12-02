@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -21,6 +21,7 @@ export type Database = {
           obsdatum: string
           platsbeteckning: string
         }
+        ComputedFields: never
         Insert: {
           cached_at?: string
           nivaer_m?: number | null
@@ -53,6 +54,7 @@ export type Database = {
           platsbeteckning: string
           stationsnamn: string | null
         }
+        ComputedFields: never
         Insert: {
           akvifer?: string | null
           cached_at?: string
@@ -80,6 +82,7 @@ export type Database = {
           status: string | null
           total_records: number | null
         }
+        ComputedFields: never
         Insert: {
           id: string
           last_synced_at?: string | null
@@ -102,8 +105,9 @@ export type Database = {
           lat: number
           lon: number
           obsplatsid: string | null
-          properties: Json
+          properties: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           brunnsid: string
           created_at?: string
@@ -111,7 +115,7 @@ export type Database = {
           lat: number
           lon: number
           obsplatsid?: string | null
-          properties?: Json
+          properties?: NonNullable<Json>
         }
         Update: {
           brunnsid?: string
@@ -120,7 +124,7 @@ export type Database = {
           lat?: number
           lon?: number
           obsplatsid?: string | null
-          properties?: Json
+          properties?: NonNullable<Json>
         }
         Relationships: []
       }
